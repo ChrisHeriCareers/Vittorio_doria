@@ -7,16 +7,19 @@
     <title>Vittorio Doria Portfolio</title>
   </head>
   <body>
+    <!-- React injects your entire portfolio inside this specific div slot -->
     <div id="root"></div>
-<script type="module">
-  const paths = ['/src/main.tsx', '/src/index.tsx', '/src/main.ts'];
-  for (const path of paths) {
-    const script = document.createElement('script');
-    script.type = 'module';
-    script.src = path;
-    script.onerror = () => {}; // bypass if file isn't the right one
-    document.body.appendChild(script);
-  }
-</script>
+
+    <!-- This script tells the browser where to find your Lovable code -->
+    <script type="module">
+      const paths = ['/src/main.tsx', '/src/routes/index.tsx', '/src/main.ts', '/src/main.js'];
+      for (const path of paths) {
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = path;
+        script.onerror = () => {}; 
+        document.body.appendChild(script);
+      }
+    </script>
   </body>
 </html>
