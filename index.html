@@ -8,6 +8,15 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/routes/index.tsx"></script>
+<script type="module">
+  const paths = ['/src/main.tsx', '/src/index.tsx', '/src/main.ts'];
+  for (const path of paths) {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = path;
+    script.onerror = () => {}; // bypass if file isn't the right one
+    document.body.appendChild(script);
+  }
+</script>
   </body>
 </html>
